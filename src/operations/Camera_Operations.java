@@ -23,7 +23,7 @@ public class Camera_Operations {
 		return My_wallet.function(wallet_money);
 	}
 	
-	public static void view(TreeMap<Integer, Camera_bean> map, double wallet_money)
+	public static void view(TreeMap<Integer, Camera_bean> map)
 	{
 		View_all_camera.function(map);
 	}

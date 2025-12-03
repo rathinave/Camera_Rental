@@ -40,7 +40,7 @@ public class App_Menu {
 			          break;
 				}
 				case 3: {
-					   Camera_Operations.view(map,wallet_money);
+					   Camera_Operations.view(map);
 					   break;
 				}
 				case 4: {

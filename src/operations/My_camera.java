@@ -27,26 +27,45 @@ public class My_camera {
 						System.out.println("+----------------------------------------+");
 						System.out.print("ENTER YOUR OPTION: ");
 
-				        int option = sc.nextInt();
+				         int option = sc.nextInt();
 				     
 				         if(option == 1) {
-				    	 
-				         System.out.print("ENTER THE CAMERA ID: ");
-				         int id = sc.nextInt();
-				         System.out.print("ENTER THE CAMERA BRAND: ");
-				         String brand = sc.next();
-				         System.out.print("ENTER THE CAMERA MODEL: ");
-				         String model = sc.next();
-				         System.out.print("ENTER THE CAMERA PRICE(PER DAY): ");
-				         float price = sc.nextFloat();
-				         String status = "AVAILABLE";
-				         map.put(id, new Camera_bean(id, brand, model, price, status));
-				         
-				         System.out.println("=======================================================================================");
-				         System.out.println("|| YOUR CAMERA HAS BEEN SUCCESSFULLY ADDED TO THE MENU                               ||");
-				         System.out.println("=======================================================================================");
+				    	  
+				        	 while(true) {
+				             System.out.print("ENTER THE CAMERA ID: ");
+				             int id = sc.nextInt();
+				         if(!map.containsKey(id)) {
+				        	 
+					         System.out.print("ENTER THE CAMERA BRAND: ");
+					         String brand = sc.next();
+					         System.out.print("ENTER THE CAMERA MODEL: ");
+					         String model = sc.next();
+					         System.out.print("ENTER THE CAMERA PRICE(PER DAY): ");
+					         double price = sc.nextFloat();
+				             String status = "AVAILABLE";
+				         if(price > 0) {
+				        	 map.put(id, new Camera_bean(id, brand, model, price, status));
+				        	 System.out.println("=======================================================================================");
+					         System.out.println("|| YOUR CAMERA HAS BEEN SUCCESSFULLY ADDED TO THE MENU                               ||");
+					         System.out.println("=======================================================================================");
+					         break;
+				         }
+				         else {
+				        	 System.out.println("=======================================================================================");
+					         System.out.println("|| PLEASE! ADD VALID AMOUNT TO ADD A CAMERA                                          ||");
+					         System.out.println("=======================================================================================");
 				         }
 				         
+				        
+				         }
+				         else {
+				        	 System.out.println("=======================================================================================");
+					         System.out.println("|| CAMERA ID IS ALREADY EXITS IN THE LIST PLEASE ENTER VALID DATAS                                            ||");
+					         System.out.println("=======================================================================================");
+				         }
+				         
+				         } // inside if while
+				         }
 				         else if(option == 2) {
 				        	 
 				             System.out.print("ENTER THE CAMERA ID TO REMOVE: ");
@@ -75,7 +94,6 @@ public class My_camera {
 				        	    System.out.println("======================================================================");
 				                System.out.println("||---------------->> GOING TO THE APP MENU PAGE <<------------------||");
 				                System.out.println("======================================================================");
-				        	    App_Menu.menu(map, wallet_money);
 				        	    break;
 				         }
 				         
